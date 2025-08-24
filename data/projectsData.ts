@@ -1,0 +1,80 @@
+export const projectsData = {
+  isRequired: true,
+  title: "Featured Projects",
+  subtitle: "A showcase of my recent work",
+  categories: ["All", "Web Design", "Mobile App", "Dashboard", "Branding"],
+  projects: [
+    {
+      id: 1,
+      title: "E-commerce Platform",
+      description:
+        "Modern e-commerce solution with advanced filtering and seamless checkout experience.",
+      image: "/modern-ecommerce-website.png",
+      category: "Web Design",
+      year: "2024",
+      technologies: ["React", "Next.js", "Stripe", "Tailwind CSS"],
+      liveUrl: "#",
+      githubUrl: "#",
+    },
+    {
+      id: 2,
+      title: "Banking Mobile App",
+      description:
+        "Intuitive mobile banking application with biometric authentication and real-time transactions.",
+      image: "/mobile-banking-app.png",
+      category: "Mobile App",
+      year: "2024",
+      technologies: ["React Native", "TypeScript", "Firebase", "Plaid API"],
+      liveUrl: "#",
+      githubUrl: "#",
+    },
+    {
+      id: 3,
+      title: "Analytics Dashboard",
+      description:
+        "Comprehensive analytics dashboard with real-time data visualization and reporting tools.",
+      image: "/modern-dashboard-interface.png",
+      category: "Dashboard",
+      year: "2023",
+      technologies: ["Vue.js", "D3.js", "Node.js", "PostgreSQL"],
+      liveUrl: "#",
+      githubUrl: "#",
+    },
+    {
+      id: 4,
+      title: "Healthcare App",
+      description:
+        "Patient management system with appointment scheduling and telemedicine capabilities.",
+      image: "/healthcare-mobile-app.png",
+      category: "Mobile App",
+      year: "2023",
+      technologies: ["Flutter", "Firebase", "WebRTC", "Stripe"],
+      liveUrl: "#",
+      githubUrl: "#",
+    },
+    {
+      id: 5,
+      title: "Design System",
+      description:
+        "Comprehensive design system library with reusable components and documentation.",
+      image: "/design-system-library.png",
+      category: "Branding",
+      year: "2023",
+      technologies: ["Storybook", "React", "Sass", "Figma"],
+      liveUrl: "#",
+      githubUrl: "#",
+    },
+    {
+      id: 6,
+      title: "AI Analytics Platform",
+      description:
+        "Machine learning powered analytics platform with predictive insights and automation.",
+      image: "/ai-analytics-dashboard.png",
+      category: "Dashboard",
+      year: "2022",
+      technologies: ["Python", "TensorFlow", "React", "FastAPI"],
+      liveUrl: "#",
+      githubUrl: "#",
+    },
+  ],
+};

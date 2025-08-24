@@ -1,0 +1,205 @@
+{
+  "name": "Dynamic Portfolio Template",
+  "type": "document",
+  "description": "A fully dynamic portfolio template with conditional rendering based on data availability",
+  "version": "1.0.0",
+  "categories": [
+    "portfolio",
+    "developer",
+    "designer",
+    "professional",
+    "dynamic"
+  ],
+  "tags": [
+    "responsive",
+    "dark-mode",
+    "animated",
+    "modern",
+    "dynamic",
+    "conditional-rendering"
+  ],
+  "author": "Portfolio Template",
+  "customData": {
+    "sections": [
+      {
+        "id": "hero",
+        "name": "Hero Section",
+        "dataFile": "data/heroData.ts",
+        "isRequired": true,
+        "schema": {
+          "isRequired": "boolean",
+          "name": "string",
+          "subtitle": "string",
+          "description": "string",
+          "availability": {
+            "status": "string",
+            "isAvailable": "boolean"
+          },
+          "cta": {
+            "primary": "string",
+            "secondary": "string"
+          },
+          "videoPlaceholders": "string[]"
+        }
+      },
+      {
+        "id": "about",
+        "name": "About Section",
+        "dataFile": "data/aboutData.ts",
+        "isRequired": true,
+        "schema": {
+          "isRequired": "boolean",
+          "profileImage": "string",
+          "mainStat": {
+            "number": "string",
+            "label": "string"
+          },
+          "description": "string",
+          "additionalInfo": "string",
+          "testimonials": [
+            {
+              "quote": "string",
+              "author": "string",
+              "role": "string",
+              "avatar": "string"
+            }
+          ]
+        }
+      },
+      {
+        "id": "testimonials",
+        "name": "Testimonials Section",
+        "dataFile": "data/testimonialsData.ts",
+        "isRequired": false,
+        "schema": {
+          "isRequired": "boolean",
+          "title": "string",
+          "subtitle": "string",
+          "testimonials": [
+            {
+              "quote": "string",
+              "author": "string",
+              "role": "string",
+              "avatar": "string"
+            }
+          ]
+        }
+      },
+      {
+        "id": "skills",
+        "name": "Skills Section",
+        "dataFile": "data/skillsData.ts",
+        "isRequired": true,
+        "schema": {
+          "isRequired": "boolean",
+          "title": "string",
+          "subtitle": "string",
+          "skills": [
+            {
+              "name": "string",
+              "percentage": "number"
+            }
+          ],
+          "technologies": [
+            {
+              "name": "string"
+            }
+          ]
+        }
+      },
+      {
+        "id": "projects",
+        "name": "Projects Section",
+        "dataFile": "data/projectsData.ts",
+        "isRequired": true,
+        "schema": {
+          "isRequired": "boolean",
+          "title": "string",
+          "subtitle": "string",
+          "projects": [
+            {
+              "id": "number",
+              "title": "string",
+              "category": "string",
+              "description": "string",
+              "image": "string",
+              "year": "string"
+            }
+          ]
+        }
+      },
+      {
+        "id": "faq",
+        "name": "FAQ Section",
+        "dataFile": "data/faqData.ts",
+        "isRequired": false,
+        "schema": {
+          "isRequired": "boolean",
+          "title": "string",
+          "subtitle": "string",
+          "faqs": [
+            {
+              "question": "string",
+              "answer": "string"
+            }
+          ]
+        }
+      },
+      {
+        "id": "contact",
+        "name": "Contact Section",
+        "dataFile": "data/contactData.ts",
+        "isRequired": true,
+        "schema": {
+          "isRequired": "boolean",
+          "title": "string",
+          "subtitle": "string",
+          "showForm": "boolean",
+          "form": {
+            "fields": {
+              "name": {
+                "label": "string",
+                "placeholder": "string",
+                "required": "boolean"
+              },
+              "email": {
+                "label": "string",
+                "placeholder": "string",
+                "required": "boolean"
+              },
+              "message": {
+                "label": "string",
+                "placeholder": "string",
+                "required": "boolean"
+              }
+            },
+            "submitText": "string",
+            "successMessage": "string"
+          },
+          "contact": {
+            "email": "string",
+            "phone": "string",
+            "location": "string",
+            "availability": "string"
+          },
+          "social": [
+            {
+              "name": "string",
+              "url": "string",
+              "icon": "string"
+            }
+          ]
+        }
+      }
+    ],
+    "requirements": {
+      "node": ">=18.0.0",
+      "nextjs": ">=14.0.0",
+      "react": ">=18.0.0"
+    },
+    "sampleData": true,
+    "appPath": "app",
+    "createdAt": "2024-01-20",
+    "updatedAt": "2024-01-20"
+  }
+}
