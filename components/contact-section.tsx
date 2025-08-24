@@ -5,14 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent } from "@/components/ui/card";
-
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from "@/components/ui/dialog";
+import { heroData } from "@/data/heroData";
 import {
   Mail,
   Phone,
@@ -32,26 +25,55 @@ export function ContactSection() {
     email: "",
     message: "",
   });
-  const [showContactDialog, setShowContactDialog] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSubmitted, setIsSubmitted] = useState(false);
 
   // Check if component should render based on isRequired and data availability
   if (!contactData.isRequired || !contactData.contact) {
     return null;
   }
 
-  // Check if at least one contact method is available
-  const hasContactMethods =
-    contactData.contact.email ||
-    contactData.contact.phone ||
-    contactData.contact.location;
-
-  // Check if form should be shown (showForm is true AND at least one contact method exists)
-  const shouldShowForm = contactData.showForm && hasContactMethods;
-
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Handle form submission here
-    console.log("Form submitted:", formData);
+    setIsSubmitting(true);
+
+    try {
+      // Prepare email content
+      const subject = encodeURIComponent("Project Inquiry from Portfolio");
+      const body = encodeURIComponent(
+        `Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`
+      );
+
+      // Get recipient email from contact data or leave empty
+      const recipientEmail = contactData.contact.email || "";
+
+      // Create mailto URL
+      const mailtoUrl = recipientEmail
+        ? `mailto:${recipientEmail}?subject=${subject}&body=${body}`
+        : `mailto:?subject=${subject}&body=${body}`;
+
+      // Open email client
+      window.open(mailtoUrl);
+
+      // Show success message briefly
+      setIsSubmitted(true);
+
+      // Reset form
+      setFormData({
+        name: "",
+        email: "",
+        message: "",
+      });
+
+      // Hide success message after 3 seconds
+      setTimeout(() => {
+        setIsSubmitted(false);
+      }, 3000);
+    } catch (error) {
+      console.error("Form submission error:", error);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleChange = (
@@ -63,70 +85,28 @@ export function ContactSection() {
     });
   };
 
-  const handleContactMethodSelect = (method: string) => {
-    setShowContactDialog(false);
-
-    // Handle different contact methods
-    switch (method) {
-      case "email":
-        if (contactData.contact.email) {
-          const subject = encodeURIComponent("Project Inquiry");
-          const body = encodeURIComponent(
-            `Hi,\n\nI'm interested in discussing a project with you.\n\nBest regards,\n${formData.name}`
-          );
-          window.open(
-            `mailto:${contactData.contact.email}?subject=${subject}&body=${body}`
-          );
-        }
-        break;
-      case "whatsapp":
-        if (contactData.contact.phone) {
-          const message = encodeURIComponent(
-            `Hi, I'm interested in discussing a project with you.`
-          );
-          window.open(
-            `https://wa.me/${contactData.contact.phone.replace(
-              /\D/g,
-              ""
-            )}?text=${message}`
-          );
-        }
-        break;
-      case "telegram":
-        // Assuming telegram username is stored in contact data
-        const telegramUsername = contactData.contact.phone; // This should be updated in data structure
-        if (telegramUsername) {
-          const message = encodeURIComponent(
-            `Hi, I'm interested in discussing a project with you.`
-          );
-          window.open(
-            `https://t.me/${telegramUsername.replace("@", "")}?text=${message}`
-          );
-        }
-        break;
+  // Function to get social icon based on platform name
+  const getSocialIcon = (platform: string) => {
+    switch (platform.toLowerCase()) {
+      case "linkedin":
+        return <Linkedin className="w-5 h-5" />;
+      case "twitter":
+        return <Twitter className="w-5 h-5" />;
+      case "github":
+        return <Github className="w-5 h-5" />;
+      case "instagram":
+        return (
+          <div className="w-5 h-5 bg-gradient-to-r from-purple-500 to-pink-500 rounded-lg" />
+        );
+      default:
+        return <div className="w-5 h-5 bg-gray-500 rounded-full" />;
     }
   };
 
-  const getContactMethods = () => {
-    const methods: Array<{
-      type: string;
-      label: string;
-      icon: string;
-    }> = [];
-    if (contactData.contact.email)
-      methods.push({ type: "email", label: "Email", icon: "mail" });
-    if (contactData.contact.phone)
-      methods.push({
-        type: "whatsapp",
-        label: "WhatsApp",
-        icon: "message-circle",
-      });
-    if (contactData.contact.phone)
-      methods.push({ type: "telegram", label: "Telegram", icon: "send" });
-    return methods;
-  };
-
-  const contactMethods = getContactMethods();
+  // Get social links that have URLs
+  const socialLinks = Object.entries(contactData.social || {}).filter(
+    ([_, url]) => url && url.trim() !== ""
+  );
 
   return (
     <section id="contact" className="py-20 px-4 bg-background">
@@ -229,27 +209,21 @@ export function ContactSection() {
             </div>
 
             {/* Social Links */}
-            {contactData.social && contactData.social.length > 0 && (
+            {socialLinks.length > 0 && (
               <div className="space-y-4">
                 <h4 className="text-lg font-medium text-foreground">
                   Follow Me
                 </h4>
                 <div className="flex gap-4">
-                  {contactData.social.map((social, index) => (
+                  {socialLinks.map(([platform, url]) => (
                     <a
-                      key={index}
-                      href={social.url}
+                      key={platform}
+                      href={url}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className="w-12 h-12 bg-card border border-border rounded-lg flex items-center justify-center hover:bg-primary hover:text-primary-foreground transition-colors"
                     >
-                      {social.icon === "linkedin" && (
-                        <Linkedin className="w-5 h-5" />
-                      )}
-                      {social.icon === "twitter" && (
-                        <Twitter className="w-5 h-5" />
-                      )}
-                      {social.icon === "github" && (
-                        <Github className="w-5 h-5" />
-                      )}
+                      {getSocialIcon(platform)}
                     </a>
                   ))}
                 </div>
@@ -257,40 +231,50 @@ export function ContactSection() {
             )}
           </div>
 
-          {/* Right Column - Contact Form or Contact Method Selection */}
-          {shouldShowForm ? (
+          {/* Right Column - Contact Form */}
+          {contactData.showForm && (
             <Card className="bg-card border-border">
               <CardContent className="p-8">
-                <form onSubmit={handleSubmit} className="space-y-6">
-                  {contactData.form.fields.name && (
+                {isSubmitted ? (
+                  <div className="text-center space-y-4">
+                    <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto">
+                      <div className="w-8 h-8 bg-green-500 rounded-full"></div>
+                    </div>
+                    <h3 className="text-xl font-semibold text-card-foreground">
+                      Message Sent!
+                    </h3>
+                    <p className="text-muted-foreground">
+                      Thank you for your message! I'll get back to you within 24
+                      hours.
+                    </p>
+                  </div>
+                ) : (
+                  <form onSubmit={handleSubmit} className="space-y-6">
                     <div className="space-y-2">
                       <label
                         htmlFor="name"
                         className="text-sm font-medium text-card-foreground"
                       >
-                        {contactData.form.fields.name.label}{" "}
-                        {contactData.form.fields.name.required && "*"}
+                        Full Name *
                       </label>
                       <Input
                         id="name"
                         name="name"
                         value={formData.name}
                         onChange={handleChange}
-                        placeholder={contactData.form.fields.name.placeholder}
-                        required={contactData.form.fields.name.required}
+                        placeholder="Enter your full name"
+                        required
+                        disabled={isSubmitting}
                         className="bg-input border-border text-foreground placeholder:text-muted-foreground"
                       />
                     </div>
-                  )}
 
-                  {contactData.form.fields.email && (
                     <div className="space-y-2">
                       <label
                         htmlFor="email"
                         className="text-sm font-medium text-card-foreground"
                       >
-                        {contactData.form.fields.email.label}{" "}
-                        {contactData.form.fields.email.required && "*"}
+                        Email Address *
                       </label>
                       <Input
                         id="email"
@@ -298,146 +282,59 @@ export function ContactSection() {
                         type="email"
                         value={formData.email}
                         onChange={handleChange}
-                        placeholder={contactData.form.fields.email.placeholder}
-                        required={contactData.form.fields.email.required}
+                        placeholder="Enter your email address"
+                        required
+                        disabled={isSubmitting}
                         className="bg-input border-border text-foreground placeholder:text-muted-foreground"
                       />
                     </div>
-                  )}
 
-
-
-                  {contactData.form.fields.message && (
                     <div className="space-y-2">
                       <label
                         htmlFor="message"
                         className="text-sm font-medium text-card-foreground"
                       >
-                        {contactData.form.fields.message.label}{" "}
-                        {contactData.form.fields.message.required && "*"}
+                        Message *
                       </label>
                       <Textarea
                         id="message"
                         name="message"
                         value={formData.message}
                         onChange={handleChange}
-                        placeholder={
-                          contactData.form.fields.message.placeholder
-                        }
+                        placeholder="Tell me about your project or inquiry..."
                         rows={5}
-                        required={contactData.form.fields.message.required}
+                        required
+                        disabled={isSubmitting}
                         className="bg-input border-border text-foreground placeholder:text-muted-foreground resize-none"
                       />
                     </div>
-                  )}
 
-                  <Button
-                    type="submit"
-                    size="lg"
-                    className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-medium py-3"
-                  >
-                    {contactData.form.submitText}
-                  </Button>
-                </form>
+                    <Button
+                      type="submit"
+                      size="lg"
+                      disabled={isSubmitting}
+                      className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-medium py-3 disabled:opacity-50 disabled:cursor-not-allowed"
+                    >
+                      {isSubmitting ? (
+                        <div className="flex items-center gap-2">
+                          <div className="w-4 h-4 border-2 border-primary-foreground border-t-transparent rounded-full animate-spin"></div>
+                          Sending...
+                        </div>
+                      ) : (
+                        "Send Message"
+                      )}
+                    </Button>
+                  </form>
+                )}
               </CardContent>
             </Card>
-          ) : contactMethods.length > 1 ? (
-            // Show contact method selection dialog when multiple methods are available
-            <Card className="bg-card border-border">
-              <CardContent className="p-8">
-                <div className="text-center space-y-6">
-                  <h3 className="text-2xl font-semibold text-card-foreground">
-                    Choose Contact Method
-                  </h3>
-                  <p className="text-muted-foreground">
-                    I&apos;m available through multiple channels. Choose your
-                    preferred way to get in touch.
-                  </p>
-
-                  <Dialog
-                    open={showContactDialog}
-                    onOpenChange={setShowContactDialog}
-                  >
-                    <DialogTrigger asChild>
-                      <Button
-                        size="lg"
-                        className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-medium py-3"
-                      >
-                        Get in Touch
-                      </Button>
-                    </DialogTrigger>
-                    <DialogContent>
-                      <DialogHeader>
-                        <DialogTitle>Select Contact Method</DialogTitle>
-                      </DialogHeader>
-                      <div className="space-y-4">
-                        {contactMethods.map((method) => (
-                          <Button
-                            key={method.type}
-                            variant="outline"
-                            className="w-full justify-start"
-                            onClick={() =>
-                              handleContactMethodSelect(method.type)
-                            }
-                          >
-                            {method.icon === "mail" && (
-                              <Mail className="w-5 h-5 mr-3" />
-                            )}
-                            {method.icon === "message-circle" && (
-                              <MessageCircle className="w-5 h-5 mr-3" />
-                            )}
-                            {method.icon === "send" && (
-                              <Send className="w-5 h-5 mr-3" />
-                            )}
-                            {method.label}
-                          </Button>
-                        ))}
-                      </div>
-                    </DialogContent>
-                  </Dialog>
-                </div>
-              </CardContent>
-            </Card>
-          ) : contactMethods.length === 1 ? (
-            // Show single contact method button
-            <Card className="bg-card border-border">
-              <CardContent className="p-8">
-                <div className="text-center space-y-6">
-                  <h3 className="text-2xl font-semibold text-card-foreground">
-                    Get in Touch
-                  </h3>
-                  <p className="text-muted-foreground">
-                    Ready to start a conversation? Click below to reach out.
-                  </p>
-
-                  <Button
-                    size="lg"
-                    className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-medium py-3"
-                    onClick={() =>
-                      handleContactMethodSelect(contactMethods[0].type)
-                    }
-                  >
-                    {contactMethods[0].icon === "mail" && (
-                      <Mail className="w-5 h-5 mr-3" />
-                    )}
-                    {contactMethods[0].icon === "message-circle" && (
-                      <MessageCircle className="w-5 h-5 mr-3" />
-                    )}
-                    {contactMethods[0].icon === "send" && (
-                      <Send className="w-5 h-5 mr-3" />
-                    )}
-                    Contact via {contactMethods[0].label}
-                  </Button>
-                </div>
-              </CardContent>
-            </Card>
-          ) : null}
+          )}
         </div>
 
         {/* Footer */}
         <div className="mt-20 pt-8 border-t border-border text-center">
           <p className="text-muted-foreground">
-            © 2024 Alex Johnson. All rights reserved. Built with passion and
+            © 2025 {heroData.name}. All rights reserved. Built with passion and
             attention to detail.
           </p>
         </div>

@@ -155,40 +155,18 @@
           "title": "string",
           "subtitle": "string",
           "showForm": "boolean",
-          "form": {
-            "fields": {
-              "name": {
-                "label": "string",
-                "placeholder": "string",
-                "required": "boolean"
-              },
-              "email": {
-                "label": "string",
-                "placeholder": "string",
-                "required": "boolean"
-              },
-              "message": {
-                "label": "string",
-                "placeholder": "string",
-                "required": "boolean"
-              }
-            },
-            "submitText": "string",
-            "successMessage": "string"
-          },
           "contact": {
             "email": "string",
             "phone": "string",
             "location": "string",
             "availability": "string"
           },
-          "social": [
-            {
-              "name": "string",
-              "url": "string",
-              "icon": "string"
-            }
-          ]
+          "social": {
+            "linkedIn": "string",
+            "twitter": "string",
+            "instagram": "string",
+            "github": "string"
+          }
         }
       }
     ],

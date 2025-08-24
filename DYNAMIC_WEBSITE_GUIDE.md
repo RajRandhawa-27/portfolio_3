@@ -8,3 +8,8 @@ For the navbar we need to follow the same rule only show those items whose isReq
 For the contact section, maintain a field of showForm, if it is true then show the contact form to write the name, email and other fields.
 Also make sure that user has atleast any of the contact method, which means  if in the contact section there is Email, phone, telegram and atleast any one of the field has the data then only we show the form. This means that the contact form relies on two condition showForm and either one of the contact data s available. And if all three of them are available then create a popup for the user to select which contact method does it needs to choose. if the current user selects email then use the owner's email address as "To" and draft a predefined mail with the context added in the message box, similar with whatsapp and telegram. Redirect to user's whatsapp number with the predefined text and the entered information and for telegram use the @username.
 In the project make sure that the icon is not dependent directly on any data, becasue data is dynamic and it can change so use some generic icons that may fit with any data.
+
+In the contact section I see a problem, I can see two issues.
+1. Use of icons, no use of icons. for the social keep the social names from before and keep the link for that social in the data folder. If the link is present in the data fplder then render the icon of the social and has a redirect link. Make sure there is no other place where icon is being directly used or been added in the data.
+
+2. FOr the form section, it has to be only showForm only, and keep the label, placeholder in the form only. If the showForm is true then directly render the form
